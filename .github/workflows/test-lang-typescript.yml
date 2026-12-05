@@ -1,0 +1,23 @@
+name: test-lang-typescript
+on: [pull_request]
+jobs:
+  lang-typescript-test:
+    name: "Lang TypeScript test (Node: ${{ matrix.node-version }}) (os: ${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+        os: [ubuntu-22.04, macos-26-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: setup.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: pip install .
+      - run: npm install --global ts-node@10.9.2 typescript@5.9.3
+      - run: make lang-typescript-test
