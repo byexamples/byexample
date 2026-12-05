@@ -26,7 +26,7 @@ class NoDelimiter(ZoneDelimiter):
 
 
 class CppBlockCommentDelimiter(ZoneDelimiter):
-    target = {'.cpp', '.c', '.h', '.hpp', '.js', '.php', '.go', '.java'}
+    target = {'.cpp', '.c', '.h', '.hpp', '.js', '.ts', '.php', '.go', '.java'}
 
     @constant
     def zone_regex(self):

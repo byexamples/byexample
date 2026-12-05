@@ -166,6 +166,9 @@ lang-gdb-test: clean_test
 lang-javascript-test: clean_test
 	@$(python_bin) -W error  test/r.py @test/lang-javascript.env
 
+lang-typescript-test:
+	@$(python_bin) -W error test/r.py -l typescript,javascript,python -x-shebang 'javascript:%e node %a' --timeout 10 --pretty all -- byexample/modules/typescript.py docs/languages/typescript.md docs/examples/typescript.ts test/typescript.md
+
 lang-go-test: clean_test
 	@$(python_bin) -W error  test/r.py @test/lang-go.env
 

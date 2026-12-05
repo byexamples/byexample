@@ -220,7 +220,7 @@ class PopenSpawnExt(ReadFilter, pexpect.popen_spawn.PopenSpawn):
         self._closed = False
 
     def isalive(self):
-        return bool(self.proc.poll())
+        return self.proc.poll() is None
 
     # PopenSpawnExt does not really use or has the concept of "echo"
     # bu we fake it to have a more compatible API with Pexpect.Spawn
@@ -260,6 +260,8 @@ class PopenSpawnExt(ReadFilter, pexpect.popen_spawn.PopenSpawn):
                 'Could not close/terminate the popen/subprocess-based runner.'
             )
 
+        self.proc.wait()
+        self.proc.stdout.close()
         self._closed = True
 
     def terminate(self, force=False):

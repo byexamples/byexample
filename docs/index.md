@@ -82,6 +82,9 @@ Currently ``byexample`` supports the following languages:
   </div>
 </div>
 
+TypeScript is also supported through
+[ts-node](/{{ site.uprefix }}/languages/typescript).
+
 ## Usage
 
 You [write your documentation with examples](https://byexamples.github.io/byexample/overview/where-should-I-write-the-examples)

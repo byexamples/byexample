@@ -81,6 +81,7 @@ Currently we support:
  - [Python](https://byexamples.github.io/byexample/languages/python)
  - [Ruby](https://byexamples.github.io/byexample/languages/ruby)
  - [Javascript](https://byexamples.github.io/byexample/languages/javascript)
+ - [TypeScript](https://byexamples.github.io/byexample/languages/typescript)
  - [Shell](https://byexamples.github.io/byexample/languages/shell)
  - [GDB](https://byexamples.github.io/byexample/languages/gdb)
  - [C/C++](https://byexamples.github.io/byexample/languages/cpp)
